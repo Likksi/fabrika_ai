@@ -1,0 +1,85 @@
+<!DOCTYPE html> 
+<html> 
+<head> 
+<meta charset="UTF-8"> 
+<title>Fabrika AI</title> 
+<style> 
+body { font-family: Arial; background: #667eea; padding: 20px; } 
+.container { max-width: 600px; margin: 0 auto; background: white; border-radius: 20px; padding: 30px; } 
+h1 { color: #667eea; text-align: center; } 
+textarea, select { width: 100%%; padding: 10px; margin: 10px 0; border-radius: 10px; border: 1px solid #ccc; } 
+button { background: #667eea; color: white; padding: 15px; border: none; border-radius: 10px; width: 100%%; font-size: 16px; cursor: pointer; } 
+.result { background: #f0f0f0; padding: 15px; border-radius: 10px; margin-top: 20px; } 
+.tab { background: #ddd; padding: 10px 20px; border: none; cursor: pointer; border-radius: 10px 10px 0 0; } 
+.tab.active { background: #667eea; color: white; } 
+.tab-content { display: none; } 
+.tab-content.active { display: block; } 
+</style> 
+</head> 
+<body> 
+<div class="container"> 
+<h1>?? Фабрика AI</h1> 
+<button class="tab active" onclick="showTab('text')">?? Текст</button> 
+<button class="tab" onclick="showTab('image')">?? Изображение</button> 
+<button class="tab" onclick="showTab('video')">?? Видео</button> 
+<div id="text" class="tab-content active"> 
+<h3>Генерация текста</h3> 
+<textarea id="textPrompt" rows="3" placeholder="Напишите тему..."></textarea> 
+<select id="textType"> 
+<option value="article">Статья</option> 
+<option value="social">Пост в соцсети</option> 
+</select> 
+<select id="textTone"> 
+<option value="professional">Профессиональный</option> 
+<option value="friendly">Дружелюбный</option> 
+</select> 
+<button onclick="generateText()">Сгенерировать</button> 
+<div class="result" id="textResult">Здесь будет текст...</div> 
+</div> 
+<div id="image" class="tab-content"> 
+<h3>Генерация изображения</h3> 
+<textarea id="imagePrompt" rows="3" placeholder="Опишите изображение..."></textarea> 
+<button onclick="generateImage()">Сгенерировать</button> 
+<div class="result" id="imageResult">Здесь будет изображение...</div> 
+</div> 
+<div id="video" class="tab-content"> 
+<h3>Генерация видео</h3> 
+<textarea id="videoScript" rows="3" placeholder="Сценарий видео..."></textarea> 
+<button onclick="generateVideo()">Сгенерировать</button> 
+<div class="result" id="videoResult">Здесь будет видео...</div> 
+</div> 
+</div> 
+<script> 
+function showTab(tabName) { 
+document.querySelectorAll('.tab-content').forEach(t =
+document.querySelectorAll('.tab').forEach(b =
+document.getElementById(tabName).classList.add('active'); 
+event.target.classList.add('active'); 
+} 
+const API = 'http://localhost:8000'; 
+async function generateText() { 
+const result = document.getElementById('textResult'); 
+result.innerHTML = '? Генерация...'; 
+try { 
+const res = await fetch(API + '/generate/text', { 
+method: 'POST', 
+headers: {'Content-Type': 'application/json'}, 
+body: JSON.stringify({ 
+prompt: document.getElementById('textPrompt').value, 
+content_type: document.getElementById('textType').value, 
+tone: document.getElementById('textTone').value, 
+language: 'ru' 
+}) 
+}); 
+const data = await res.json(); 
+} catch(e) { result.innerHTML = '? Сервер не запущен. Оставьте первую командную строку открытой.'; } 
+} 
+async function generateImage() { 
+document.getElementById('imageResult').innerHTML = '?? Функция в разработке'; 
+} 
+async function generateVideo() { 
+document.getElementById('videoResult').innerHTML = '?? Функция в разработке'; 
+} 
+</script> 
+</body> 
+</html> 
